@@ -1,0 +1,29 @@
+services:
+  colibri:
+    build:
+      context: .
+      args:
+        COLIBRI_REF: ${COLIBRI_REF:?}
+        ENGINES: ${ENGINES:?}
+    image: colibri-qwen-local
+    container_name: colibri-qwen
+    restart: unless-stopped
+
+    cpus: ${CPUS:?}
+    mem_limit: ${MEM_LIMIT:?}
+    memswap_limit: ${MEM_LIMIT:?}
+    shm_size: '2g'
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      COLI_ALLOW_INSECURE_BIND: ${COLI_ALLOW_INSECURE_BIND:?}
+
+    volumes:
+      - ./models:/models
+
+    ports:
+      - "${PORT:?}:8000"
+
+    command: ["web", "--model", "/models/${MODEL:?}", "--host", "0.0.0.0",
+              "--port", "8000", "--ram", "${COLI_RAM:?}", "--no-browser"]
