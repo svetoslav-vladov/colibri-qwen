@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [v0.2.0] 24-11-2026
+### Changed
+- New host model layout: model files live in /mnt/BigSSD/ai-models/llms/colibri/qwen36-35b (engine-specific dir), mounted read-only as /models/qwen36-35b; the in-container path is unchanged
+- docker-compose.yml: mount `${MODELS_DIR}/${MODEL}:/models/${MODEL_NAME}:ro` instead of ./models; `--model /models/${MODEL_NAME}`
+- .env / .env.example: standard keys MODELS_DIR=/mnt/BigSSD/ai-models/llms, MODEL=colibri/qwen36-35b, MODEL_NAME=qwen36-35b, DATA_DIR=./data, PORT=11006 (DATA_DIR reserved, no data mount yet); other keys unchanged
+- .gitignore: data/ added
+- Model must be re-downloaded to the new path: Kreuzzelg/qwen36-35b-a3b-colibri-i4-gs64 (~23 GB) into /mnt/BigSSD/ai-models/llms/colibri/qwen36-35b
+
+### Removed
+- empty ./models directory
+
 ## [v0.1.0] 22-11-2026
 ### Added
 - Dockerfile: self-contained multi-stage build; clones github.com/JustVugg/colibri at COLIBRI_REF, builds the web dashboard (web/dist) and the engines listed in ENGINES (ARCH=native), slim runtime (python3, libgomp1) running as uid 1000
