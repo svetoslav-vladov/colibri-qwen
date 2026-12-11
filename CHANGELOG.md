@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [v0.2.2] 11-12-2026
+### Added
+- README.md: test results from the 2026-11-22 run on km-lx (3.6 tok/s, TTFT 7.8 s, 0% I/O wait) and conclusion
+
 ## [v0.2.1] 11-12-2026
 ### Added
 - README.md: what the setup is, requirements, model files, setup, .env keys, notes

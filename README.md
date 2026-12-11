@@ -49,6 +49,19 @@ Every value is required; compose fails if one is missing.
 | `CPUS` | `10` | Container CPU limit |
 | `COLI_ALLOW_INSECURE_BIND` | `1` | Allows colibri to bind to `0.0.0.0` |
 
+## Test results (km-lx)
+
+Run on 2026-11-22 (v0.1.0), Ryzen 9 3900X, 64 GB DDR4, CPU only:
+
+| | |
+|---|---|
+| Generation speed | **3.6 tok/s** |
+| Time to first token | 7.8 s |
+| I/O wait | 0% (all 256 experts per layer cached in RAM) |
+| Time split | attention 48%, experts 26%, other 27% |
+
+The model fits in RAM, so speed is bound by CPU and memory, not disk. colibri pays off only for models much larger than RAM. For a model this size, a GPU engine (Strata, llama.cpp) on the RX 6600 is far faster (about 30 tok/s). For comparison, GLM-5.2 on colibri (`poc/colibri-glm5.2`) ran at about 15 s per token with 91% I/O wait.
+
 ## Notes
 
 - The API has no authentication. Keep the port on a trusted network.
