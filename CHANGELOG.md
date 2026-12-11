@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [v0.2.1] 11-12-2026
+### Added
+- README.md: what the setup is, requirements, model files, setup, .env keys, notes
+- GitLab remote: origin = git@gitlab.svweb.eu:svetoslav-vladov/colibri-qwen.git
+
 ## [v0.2.0] 24-11-2026
 ### Changed
 - New host model layout: model files live in /mnt/BigSSD/ai-models/llms/colibri/qwen36-35b (engine-specific dir), mounted read-only as /models/qwen36-35b; the in-container path is unchanged
